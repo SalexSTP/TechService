@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TechService.Data;
 using TechService.Models;
+using TechService.Models.Enums;
 
 namespace TechService
 {
@@ -45,7 +46,7 @@ namespace TechService
         static void ReturnOngoingRapairOrders(TechServiceDbContext context)
         {
             var orders = context.RepairOrders
-                .Where(o => o.IsCompleted == false)
+                .Where(o => o.Status == Status.Received)
                 .Select(o => new { o.Device.Customer.FullName, o.Device.Brand, o.Device.Model, o.ReportedProblem, o.CreatedOn, TotalPrice = o.RepairTasks.Sum(rt => rt.Price) });
 
             foreach (var order in orders)

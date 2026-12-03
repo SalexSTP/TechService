@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using TechService.Models.Enums;
 
 namespace TechService.Models
 {
@@ -20,7 +21,7 @@ namespace TechService.Models
         public DateTime CreatedOn { get; set; } = DateTime.Now;
 
         [Required]
-        public bool IsCompleted { get; set; }
+        public Status Status { get; set; }
 
         public ICollection<RepairTask> RepairTasks = new List<RepairTask>();
     }

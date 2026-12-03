@@ -12,8 +12,8 @@ using TechService.Data;
 namespace TechService.Migrations
 {
     [DbContext(typeof(TechServiceDbContext))]
-    [Migration("20261203084907_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261203090507_InitalCreate")]
+    partial class InitalCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -55,7 +55,7 @@ namespace TechService.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Band")
+                    b.Property<string>("Brand")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");

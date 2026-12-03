@@ -10,7 +10,7 @@ namespace TechService.Models
 
         [Required]
         [MaxLength(50)]
-        public string Band { get; set; }
+        public string Brand { get; set; }
 
         [Required]
         [MaxLength(100)]

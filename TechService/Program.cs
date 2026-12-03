@@ -20,8 +20,9 @@ namespace TechService
 
             // TechServiceSeed.AddEmails(context);
 
-            TechServiceSeed.EditDesciption(context);
-
+            //TechServiceSeed.EditDesciption(context);
+            
+            TechServiceSeed.AddPhones(context);
         }
 
         static void ReturnAllCustomersAndDevices(TechServiceDbContext context)

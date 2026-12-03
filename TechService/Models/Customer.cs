@@ -11,8 +11,9 @@ namespace TechService.Models
         [MaxLength(100)]
         public string FullName { get; set; }
 
+        [Required]
         [MaxLength(20)]
-        public string? Phone { get; set; }
+        public string Phone { get; set; }
 
         [MaxLength(100)]
         public string? Email { get; set; } = null;

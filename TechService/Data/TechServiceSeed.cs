@@ -233,5 +233,24 @@ namespace TechService.Data
 
             context.SaveChanges();
         }
+
+        public static void AddPhones(TechServiceDbContext context)
+        {
+            var maria = context.Customers.FirstOrDefault(i => i.FullName == "Мария Георгиева");
+
+            if (maria != null)
+            {
+                maria.Phone = "0888123456";
+            }
+
+            var nikolai = context.Customers.FirstOrDefault(i => i.FullName == "Николай Димитров");
+
+            if (nikolai != null)
+            {
+                nikolai.Phone = "0877654321";
+            }
+
+            context.SaveChanges();
+        }
     }
 }

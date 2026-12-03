@@ -14,7 +14,7 @@ namespace TechService.Models
         public RepairOrder RepairOrder { get; set; }
 
         [Required]
-        [MaxLength(100)]
+        [MaxLength(500)]
         public string Description { get; set; }
 
         [Required]

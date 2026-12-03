@@ -12,17 +12,17 @@ namespace TechService.Data
                 {
                     new Customer    
                     {
-                        Name = "Иван Петров",
+                        FullName = "Иван Петров",
                         Phone = "0898898898",
                     },
                     new Customer
                     {
-                        Name = "Мария Георгиева",
+                        FullName = "Мария Георгиева",
                         Phone = null,
                     },
                     new Customer
                     {
-                        Name = "Николай Димитров",
+                        FullName = "Николай Димитров",
                         Phone = null,
                     },
                 };
@@ -201,6 +201,37 @@ namespace TechService.Data
             {
                 Console.WriteLine("There is already data in the database.");
             }
+        }
+
+        public static void AddEmails(TechServiceDbContext context)
+        {
+            var ivan = context.Customers.FirstOrDefault(i => i.FullName == "Иван Петров");
+
+            if (ivan != null)
+            {
+                ivan.Email = "ivan.petrov@example.com";
+            }
+
+            var maria = context.Customers.FirstOrDefault(i => i.FullName == "Мария Георгиева");
+
+            if (maria != null)
+            {
+                maria.Email = "maria.georgieva@example.com";
+            }
+
+            context.SaveChanges();
+        }
+
+        public static void EditDesciption(TechServiceDbContext context)
+        {
+            var task = context.RepairTasks.FirstOrDefault(t => t.Description == "Почистване на охлаждането");
+
+            if (task != null)
+            {
+                task.Description = "Почистване на охладителната система от натрупан прах, демонтаж и почистване на вентилатора, проверка на въздушния поток и измерване на температурите при продължително натоварване. Проверка: текстът се записва успешно, цената на дейността остава 40,00, а броят на дейностите остава 12.";
+            }
+
+            context.SaveChanges();
         }
     }
 }

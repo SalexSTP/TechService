@@ -9,10 +9,13 @@ namespace TechService.Models
 
         [Required]
         [MaxLength(100)]
-        public string Name { get; set; }
+        public string FullName { get; set; }
 
         [MaxLength(20)]
         public string? Phone { get; set; }
+
+        [MaxLength(100)]
+        public string? Email { get; set; } = null;
 
         public ICollection<Device> Devices = new List<Device>();
     }

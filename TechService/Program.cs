@@ -14,21 +14,25 @@ namespace TechService
 
             //ReturnAllCustomersAndDevices(context);
 
-            ReturnOngoingRapairOrders(context);
+            //ReturnOngoingRapairOrders(context);
 
             //ReturnRepairHistory(context);
+
+            // TechServiceSeed.AddEmails(context);
+
+            TechServiceSeed.EditDesciption(context);
 
         }
 
         static void ReturnAllCustomersAndDevices(TechServiceDbContext context)
         {
             var customers = context.Customers
-                .Select(c => new { c.Id, c.Name, c.Devices })
+                .Select(c => new { c.Id, c.FullName, c.Devices })
                 .ToList();
 
             foreach (var customer in customers)
             {
-                Console.WriteLine($"Customer ID: {customer.Id}, Name: {customer.Name}");
+                Console.WriteLine($"Customer ID: {customer.Id}, Name: {customer.FullName}");
 
                 foreach (var device in customer.Devices)
                 {
@@ -41,11 +45,11 @@ namespace TechService
         {
             var orders = context.RepairOrders
                 .Where(o => o.IsCompleted == false)
-                .Select(o => new { o.Device.Customer.Name, o.Device.Brand, o.Device.Model, o.ReportedProblem, o.CreatedOn, TotalPrice = o.RepairTasks.Sum(rt => rt.Price) });
+                .Select(o => new { o.Device.Customer.FullName, o.Device.Brand, o.Device.Model, o.ReportedProblem, o.CreatedOn, TotalPrice = o.RepairTasks.Sum(rt => rt.Price) });
 
             foreach (var order in orders)
             {
-                Console.WriteLine($"{order.Name}: {order.Name} {order.Model}");
+                Console.WriteLine($"{order.FullName}: {order.FullName} {order.Model}");
                 Console.WriteLine($" - {order.ReportedProblem} | {order.CreatedOn} | {order.TotalPrice}");
             }
         }
